@@ -235,9 +235,119 @@
         </section>
 
         <section id="appointments">
-            <h1>Inregistrare la consultatie</h1>
+            <div class="section-title">
+                <h1>Inregistrare la consultatie</h1>
+            </div>
 
+            <div id="appointments-layout">
+                <div id="appointments-left">
+                    <div id="doctors-block">
+                        <h2>Medici</h2>
 
+                        <div id="doctor-filters">
+                            <button type="button" class="doctor-filter-btn">Toti</button>
+
+                        </div>
+
+                        <div id="doctors-grid">
+
+                        </div>
+                    </div>
+                    <form id="appointments-formular">
+                        <h2>Formularul de inregistrare</h2>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="patient-name" class="field-title">Nume si prenume</label>
+                                <input type="text" id="patient-name" name="patient-name" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="patient-phone" class="field-title">Telefon</label>
+                                <input type="tel" id="patient-phone" name="patient-phone">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="appointment-doctor" class="field-title">Medic</label>
+                                <select name="appointment-doctor" id="appointment-doctor" required>
+                                    <option value="">Alege medicul</option>
+
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="appointment-date" class="field-title">Data consultatiei</label>
+                                <input type="date" id="appointment-date" name="appointment-date" required disabled>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="appointment-time" class="field-title">Ora</label>
+                                <select name="appointment-time" id="appointment-time">
+                                    <option value="">Alege ora</option>
+
+                                </select>
+                            </div>
+                        </div>
+
+                        <button type="submit" id="appointment-submit">Inregistreaza-ma</button>
+                    </form>
+                </div>
+
+                <div id="appointments-right">
+                    <div id="upcoming-appointment">
+                        <h2>Upcoming Appointment</h2>
+
+                    <p id="upcoming-placeholder">Nu aveți nicio consultație programată.</p>
+
+                    <div id="upcoming-content">
+                        <p id="appointment-number"></p>
+
+                        <div class="upcoming-row">
+                            <span class="upcoming-label">Medic</span>
+                            <span id="upcoming-doctor"></span>
+                        </div>
+                        <div class="upcoming-row">
+                            <span class="upcoming-label">Data</span>
+                            <span id="upcoming-date"></span>
+                        </div>
+                        <div class="upcoming-row">
+                            <span class="upcoming-label">Ora consultatiei</span>
+                            <span id="upcoming-time"></span>
+                        </div>
+                        <div class="upcoming-row">
+                            <span class="upcoming-label">Prezentati-va la</span>
+                            <span id="upcoming-arrival"></span>
+                        </div>
+                        <div class="upcoming-row">
+                            <span class ="upcoming-label">Zile ramase</span>
+                            <span id="upcoming-days"></span>
+                        </div>
+                        <p id="upcoming-created"></p>
+                    </div>
+
+                    <div id="reminder-suggestion">
+                        <p>Doriti sa creati un mmemento cu o ora inainte de consultatie?</p>
+
+                        <div class="suggestion-buttons">
+                            <button type="button" id="suggestion-accept">Da, creeaza</button>
+                            <button type="button" id="suggestion-decline">Nu, multumesc</button>
+                        </div>
+                    </div>
+
+                    <div id="appointments-list-block">
+                        <h2>Inregistrarile mele</h2>
+                        <p appointments-empty>Nu exista inregistrari.</p>
+
+                        <div id="appointments-list">
+
+                        </div>
+                    </div>
+                </div>
+            </div>
         </section>
 
         <section id="gallery">
@@ -258,7 +368,7 @@
                 </div>
 
                 <div id="gallery-grid">
-
+                    <!-- Contine imaginile generate din js -->
                 </div>
             </div>
 
