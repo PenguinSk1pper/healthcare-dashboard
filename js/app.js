@@ -131,8 +131,93 @@ function computeScore(data) {
     else if (data.age > 64)
         score += 4;
 
+    if (data.imc >= 25 && data.imc <= 30)
+        score++;
+    else if (data.imc > 30)
+        score += 3;
 
+    if (data.sex === "Masculin") {
+        if (data.abd >= 94 && data.abd <= 102)
+            score += 3;
+        else if (data.abd > 102)
+            score += 4;
+    } else {
+        if (data.abd >= 80 && data.abd <= 88)
+            score += 3;
+        else if (data.abd > 88)
+            score += 4;
+    }
 
+    if (data.activity === "Nu")
+        score += 2;
+
+    if (data.food === "Nu in fiecare zi")
+        score += 1;
+
+    if (data.treatment === "Da")
+        score += 2;
+
+    if (data.bloodSugar === "Da")
+        score += 5;
+
+    if (data.kin === "Da: bunici, matusi, unchi, veri primari")
+        score += 3;
+    else if (data.kin === "Da: parinti, frati, surori, copii")
+        score += 5;
+
+    return score;
+}
+
+function getRiskLevel(score) {
+    if (score < 7)
+        return {
+            level: "Scazut",
+            probability: "1 din 100 va dezvolta boala",
+            recommendations: [
+                "Nu manca chipsuri si alta mancare nesanatoasa.",
+                "Dute la sala de sport.",
+                "Verifica-te mai des decat o data la 10 ani."
+            ]
+        };
+    else if (score >= 7 && score <= 11)
+        return {
+            level: "Usor ridicat",
+            probability: "1 din 25 va dezvolta boala",
+            recommendations: [
+                "Mananca mai multe legume si fructe(ananas).",
+                "Plimba-te pana la linella macar 30 min.",
+                "Verifica regulat greutatea si circumferinta abdomenala."
+            ]
+        };
+    else if (score >= 12 && score <= 14)
+        return {
+            level: "Moderat",
+            probability: "1 din 6 va dezvolta boala",
+            recommendations: [
+                "Mergeti la medic pentru a verifica glicemia.",
+                "Reduceti greutatea corporala.",
+                "Incepeti a consuma o cantitate mai putina de zahar (nu manca inghetata)."
+            ]
+        };
+    else if (score >= 15 && score <= 20)
+        return {
+            level: "Inalt",
+            probability: "1 din 3 va dezvolta boala",
+            recommendations: [
+                "Programati-va la endicrolog cat mai curand.",
+                "Consultati un nutritionist pentru un plan alimentar (posibil corect)",
+                "Efectuti analizele de glicemie si hemoglobina ridicata."
+            ]
+        };
+    return {
+        level: "Foarte inalt",
+        probability: "1 din 2 va dezvolta boala",
+        recommendations: [
+            "Adresati-va urgent unui endocinolog (e deja tarziu)",
+            "Efectuati de indata analizele pentru depistarea diabetului",
+            "Respectati strict recomandarile medicului privind dieta si activitatea fizica."
+        ]
+    };
 }
 
 //Form results
@@ -147,15 +232,30 @@ evaluationFormular.addEventListener("submit", function(event) {
     if (!checkValidityOfBirthDate(dob))
         return;
     
-    //Add BMI in form
-    let weight = evaluationFormular.querySelector("#weight").value;
-    let height = evaluationFormular.querySelector("#height").value;
+    //Add results in data
+    let form = evaluationFormular.elements;
+    let data = {
+        age: calculateAge(new Date(dob.value)),
+        sex: form["sex"].value,
+        height: Number(form["height"].value),
+        weight: Number(form["weight"].value),
+        abd: Number(form["abd"].value),
+        activity: form["activity"].value,
+        food: form["food"].value,
+        treatment: form["treatment"].value,
+        bloodSugar: form["blood-sugar"].value,
+        kin: form["kin"].value
+    };
 
-    let imcResult = evaluationFormular.querySelector("#imc-display");
-    imcResult.textContent = calculateIMC(weight, height);
+    //Add BMI in data and form
+    data.bmi = Number(calculateIMC(data.weight, data.height));
+    document.querySelector("#imc-display").textContent = data.bmi;
 
-    //Display results
-    document.querySelector("#result-content").style.display = "flex";
+    data.score = computeScore(data);
+    data.risk = getRiskLevel(data.score);
+
+    saveData("lastResult", data);
+    
 });
 
 //Gallery
