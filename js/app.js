@@ -220,6 +220,30 @@ function getRiskLevel(score) {
     };
 }
 
+//Display form results
+function renderResults(data) {
+    document.querySelector("#result-placeholder").style.display = "none";
+    document.querySelector("#result-content").style.display = "flex";
+
+    document.querySelector("#imc-value").textContent = data.imc;
+    document.querySelector("#imc-category").textContent = getImcCategory(data.imc);
+
+    document.querySelector("#score-value").textContent = data.score;
+    
+    document.querySelector("#risk-level").textContent = data.risk.level;
+    document.querySelector("#risk-probability").textContent = data.risk.probability;
+
+    document.querySelector("#abd-value").textContent = data.abd + " cm";
+
+    let list = document.querySelector("#recommendations-list");
+    list.innerHTML = "";
+    data.risk.recommendations.forEach(text => {
+        let p = document.createElement("p");
+        p.textContent = text;
+        list.append(p);
+    });
+}
+
 //Form results
 const evaluationFormular = document.getElementById("evaluation-formular");
 evaluationFormular.addEventListener("submit", function(event) {
@@ -247,15 +271,15 @@ evaluationFormular.addEventListener("submit", function(event) {
         kin: form["kin"].value
     };
 
-    //Add BMI in data and form
-    data.bmi = Number(calculateIMC(data.weight, data.height));
-    document.querySelector("#imc-display").textContent = data.bmi;
+    //Add IMC in data and form
+    data.imc = Number(calculateIMC(data.weight, data.height));
+    document.querySelector("#imc-display").textContent = data.imc;
 
     data.score = computeScore(data);
     data.risk = getRiskLevel(data.score);
 
     saveData("lastResult", data);
-    
+    renderResults(data);
 });
 
 //Gallery
