@@ -26,6 +26,18 @@ h3 {
     color: #3d3935;
 }
 
+/* Chrome, Safari, Edge, Opera */
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Firefox */
+input[type=number] {
+  -moz-appearance: textfield;
+}
+
 .error-message {
     color: #D9534F;
     font-size: 12px;
@@ -99,19 +111,22 @@ main {
     margin-left: 80px;
 }
 
-/* Trebuie de sters */
-#appointments,
+/* #appointments,
 #gallery,
 #reminders {
     display: none;  
+    flex-direction: column;
+    gap: 32px;
+} */
+
+#evaluation, #gallery, #appointments, #reminders {
+    display: none;
     flex-direction: column;
     gap: 32px;
 }
 
 #evaluation {
     display: flex;
-    flex-direction: column;
-    gap: 32px;
 }
 
 .section-title {
@@ -258,7 +273,7 @@ fieldset {
 #evaluation-result {
     display: flex;
     flex-direction: column;
-    min-height: 300px;
+    height: inherit;
     gap: 24px;
 }
 
@@ -274,7 +289,7 @@ fieldset {
 }
 
 #result-content {
-    display: flex;
+    display: none;
     flex-direction: column;
     gap: 24px;
 }
@@ -300,11 +315,6 @@ fieldset {
 }
 
 /* Gallery section */
-#gallery {
-    flex-direction: column;
-    gap: 32px;
-}
-
 #gallery-container {
     display: flex;
     flex-direction: column;
@@ -314,7 +324,7 @@ fieldset {
 #gallery-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 24px;
+    gap: 16px;
 }
 
 .gallery-img {
@@ -467,4 +477,18 @@ fieldset {
 #modal-prev:hover, #modal-next:hover {
     background-color: #ffc99a;
     transform: scale(1.04);
+}
+
+/* Appointments */
+#appointments-layout {
+    display: flex;
+    gap: 24px;
+}
+
+#appointments-left {
+    flex: 1;
+}
+
+#appointments-right {
+    flex: 1;
 }

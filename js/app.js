@@ -90,6 +90,16 @@ function calculateBMI(weight, height) {
     return (weight/(Math.pow(Number(height)/100, 2))).toFixed(1);
 }
 
+//Save data
+function saveData(key, value) {
+    localStorage.setItem(key, JSON.stringify(value));
+}
+
+//Load data
+function loadData(key) {
+    return JSON.parse(localStorage.getItem(key));
+}
+
 //Form results
 const evaluationFormular = document.getElementById("evaluation-formular");
 evaluationFormular.addEventListener("submit", function(event) {
@@ -110,6 +120,9 @@ evaluationFormular.addEventListener("submit", function(event) {
 
     let imcResult = evaluationFormular.querySelector("#imc-display");
     imcResult.textContent = imc;
+
+    //Display results
+    document.querySelector("#result-content").style.display = "flex";
 });
 
 //Gallery
