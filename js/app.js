@@ -86,7 +86,7 @@ function checkValidity(formular) {
     return true;
 }
 
-function calculateBMI(weight, height) {
+function calculateIMC(weight, height) {
     return (weight/(Math.pow(Number(height)/100, 2))).toFixed(1);
 }
 
@@ -98,6 +98,41 @@ function saveData(key, value) {
 //Load data
 function loadData(key) {
     return JSON.parse(localStorage.getItem(key));
+}
+
+//Calculate age
+function calculateAge(birthDate) {
+    let today = new Date();
+    let age = today.getFullYear() - birthDate.getFullYear();
+
+    if (today.getMonth() < birthDate.getMonth() || (today.getMonth() === birthDate.getMonth() && today.getDate() > birthDate.getDate()))
+        age--;
+
+    return age;
+}
+
+//Corespond BMI category
+function getImcCategory(imc) {
+    switch(true) {
+        case imc < 18.5: return "subponderal";
+        case imc < 25: return "normal";
+        case imc < 30: return "supraponderal"
+        default: return "obezitate";
+    }
+}
+
+function computeScore(data) {
+    let score = 0;
+
+    if (data.age >= 45 && data.age <= 54)
+        score += 2;
+    else if (data.age >= 55 && data.age <= 64)
+        score += 3;
+    else if (data.age > 64)
+        score += 4;
+
+
+
 }
 
 //Form results
@@ -116,10 +151,8 @@ evaluationFormular.addEventListener("submit", function(event) {
     let weight = evaluationFormular.querySelector("#weight").value;
     let height = evaluationFormular.querySelector("#height").value;
 
-    let imc = calculateBMI(weight, height);
-
     let imcResult = evaluationFormular.querySelector("#imc-display");
-    imcResult.textContent = imc;
+    imcResult.textContent = calculateIMC(weight, height);
 
     //Display results
     document.querySelector("#result-content").style.display = "flex";
