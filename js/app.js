@@ -226,6 +226,7 @@ function renderResults(data) {
     document.querySelector("#result-content").style.display = "flex";
 
     document.querySelector("#imc-value").textContent = data.imc;
+    placeIMCMarker(data.imc);
     document.querySelector("#imc-category").textContent = getImcCategory(data.imc);
 
     document.querySelector("#score-value").textContent = data.score;
@@ -242,6 +243,16 @@ function renderResults(data) {
         p.textContent = text;
         list.append(p);
     });
+}
+
+function placeIMCMarker(imc) {
+    let min = 15;
+    let max = 40;
+
+    let limited = Math.min(Math.max(imc, min), max);
+    let position = (limited - min) / (max - min) * 100;
+
+    document.querySelector("#imc-scale-marker").style.left = position + "%";
 }
 
 //Form results
