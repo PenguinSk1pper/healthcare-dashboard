@@ -175,7 +175,7 @@
                 </form>
                 <div id="evaluation-result">
                     <h2>Rezultatul evaluarii</h2>
-                    <p id="result-placeholder">Completeaza formularul pentru a vedea rezultatul evaluarii.</p>
+                    <p class="placeholder" id="result-placeholder">Completeaza formularul pentru a vedea rezultatul evaluarii.</p>
 
                     <div id="result-content">
                         <div class="result-row">
@@ -261,11 +261,6 @@
 
                         <div id="doctor-filters">
                             <button type="button" class="doctor-filter-btn">Toti</button>
-
-                        </div>
-
-                        <div id="doctors-grid">
-
                         </div>
                     </div>
                     <form id="appointments-formular">
@@ -279,7 +274,7 @@
 
                             <div class="form-group">
                                 <label for="patient-phone" class="field-title">Telefon</label>
-                                <input type="tel" id="patient-phone" name="patient-phone">
+                                <input type="tel" id="patient-phone" name="patient-phone" value="+373 ">
                             </div>
                         </div>
 
@@ -288,13 +283,12 @@
                                 <label for="appointment-doctor" class="field-title">Medic</label>
                                 <select name="appointment-doctor" id="appointment-doctor" required>
                                     <option value="">Alege medicul</option>
-
                                 </select>
                             </div>
 
                             <div class="form-group">
                                 <label for="appointment-date" class="field-title">Data consultatiei</label>
-                                <input type="date" id="appointment-date" name="appointment-date" required disabled>
+                                <input type="date" id="appointment-date" name="appointment-date" required>
                             </div>
                         </div>
 
@@ -303,7 +297,6 @@
                                 <label for="appointment-time" class="field-title">Ora</label>
                                 <select name="appointment-time" id="appointment-time">
                                     <option value="">Alege ora</option>
-
                                 </select>
                             </div>
                         </div>
@@ -316,7 +309,7 @@
                     <div id="upcoming-appointment">
                         <h2>Upcoming Appointment</h2>
 
-                        <p id="upcoming-placeholder">Nu aveți nicio consultație programată.</p>
+                        <p class="placeholder" id="upcoming-placeholder">Nu aveți nicio consultație programată.</p>
 
                         <div id="upcoming-content">
                             <p id="appointment-number"></p>
@@ -346,7 +339,7 @@
                     </div>
 
                     <div id="reminder-suggestion">
-                        <p>Doriti sa creati un mmemento cu o ora inainte de consultatie?</p>
+                        <p>Doriti sa creati un memento cu o ora inainte de consultatie?</p>
 
                         <div class="suggestion-buttons">
                             <button type="button" id="suggestion-accept">Da, creeaza</button>
@@ -356,11 +349,7 @@
 
                     <div id="appointments-list-block">
                         <h2>Inregistrarile mele</h2>
-                        <p id="appointments-empty">Nu exista inregistrari.</p>
-
-                        <div id="appointments-list">
-
-                        </div>
+                        <p class="placeholder" id="appointments-list-placeholder">Nu exista inregistrari.</p>
                     </div>
                 </div>
             </div>
@@ -384,7 +373,7 @@
                 </div>
 
                 <div id="gallery-grid">
-                    <!-- Contine imaginile generate din js -->
+                    
                 </div>
             </div>
 
