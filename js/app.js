@@ -23,6 +23,18 @@ function showError(field, message) {
     field.insertAdjacentElement("afterend", errorMessage);
 }
 
+function setError (field, message) {
+    let old = field.parentElement.querySelector(".error-message");
+    if (old)
+        old.remove();
+    field.classList.remove("input-error");
+
+    if (message) {
+        showError(field, message);
+        field.classList.add("input-error");
+    }
+}
+
 function checkValidityOfBirthDate(field) {
     let birthDate = new Date(field.value);
     let currentDate = new Date();
@@ -51,22 +63,49 @@ function checkValidityOfBirthDate(field) {
     return true;
 }
 
-function checkValidity(formular) {
-    let fields = formular.elements;
-    for (let field of fields) {
-        if (field.required && field.value.trim() === "")
+function suntDoarLitere(str) {
+    for (let i = 0; i < str.length; i++)
+        if (str[i] !== " " && ((str[i] < 'a' || str[i] > 'z') && (str[i] < 'A' || str[i] > 'Z')))
             return false;
 
-        if (field.type === "number" && field.value !== "") {
-            let valoare = Number(field.value);
+    return true;
+}
 
-            if (field.min !== "" && valoare < Number(field.min))
-                return false;
+function suntDoarCifre(str) {
+    for (let i = 0; i < str.length; i++)
+        if (str[i] > '9' || str[i] < '0')
+            return false;
 
-            if (field.max !== "" && valoare > Number(field.max))
-                return false;
-        }
-    };
+    return true;
+}
+
+function checkValidity(formular) {
+   let valid = true;
+
+    for (let field of formular.elements) {
+        if (field.tagName === "FIELDSET" || field.type === "radio" ||
+            field.type === "submit" || field.type === "button")
+            continue;
+
+        let value = field.value.trim();
+        let message = "";
+
+        if (field.required && value === "")
+            message = "Câmpul este obligatoriu!";
+        else if (field.type === "text" && (value.length < 3 || value.length > 50 || !suntDoarLitere(value)))
+            message = "Introduceți între 3 și 50 de litere!";
+        else if (field.type === "tel" && field.value.trim().length !== 12)
+            message = "Format: +373 urmat de 8 cifre!";
+        else if (field.type === "number" && value !== "" &&
+                 (Number(value) < Number(field.min) || Number(value) > Number(field.max)))
+            message = `Valoarea trebuie să fie între ${field.min} și ${field.max}!`;
+
+        if (field.type !== "radio" && field.type !== "submit" && field.type !== "button")
+            setError(field, message);
+
+        if (message)
+            valid = false;
+    }
 
     let radioRows = formular.querySelectorAll(".radio-row");
     for (let radioRow of radioRows) {
@@ -79,11 +118,11 @@ function checkValidity(formular) {
             }
 
         if (!isChecked) {
-            return false;
+            valid = false;
         }
     };
 
-    return true;
+    return valid;
 }
 
 function calculateIMC(weight, height) {
@@ -105,7 +144,7 @@ function calculateAge(birthDate) {
     let today = new Date();
     let age = today.getFullYear() - birthDate.getFullYear();
 
-    if (today.getMonth() < birthDate.getMonth() || (today.getMonth() === birthDate.getMonth() && today.getDate() > birthDate.getDate()))
+    if (today.getMonth() < birthDate.getMonth() || (today.getMonth() === birthDate.getMonth() && today.getDate() < birthDate.getDate()))
         age--;
 
     return age;
@@ -131,12 +170,12 @@ function computeScore(data) {
     else if (data.age > 64)
         score += 4;
 
-    if (data.imc >= 25 && data.imc <= 30)
+    if (data.imc >= 25 && data.imc < 30)
         score++;
     else if (data.imc > 30)
         score += 3;
 
-    if (data.sex === "Masculin") {
+    if (data.sex === "Barbat") {
         if (data.abd >= 94 && data.abd <= 102)
             score += 3;
         else if (data.abd > 102)
@@ -470,7 +509,7 @@ function generateDoctorCard(doctor) {
     cardInfo.append(name);
 
     let schedule = document.createElement("p");
-    schedule.textContent = `Program de lucru: ${doctor.schedule[0]} - ${doctor.schedule[1]}`;
+    schedule.innerHTML = `Program de lucru:<br>${doctor.schedule[0]} - ${doctor.schedule[1]}`;
     schedule.id = "doctor-schedule";
     cardInfo.append(schedule);
 
@@ -520,3 +559,20 @@ function displayDoctorsByFilter (speciality) {
             });
         }
 }
+
+//Add doctors list in appointment formular select
+
+
+//Add schedule hours in appointment formular select
+
+
+//Appointments form validating
+const appointmentFormular = document.querySelector("#appointments-formular");
+appointmentFormular.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    if (!checkValidity(appointmentFormular))
+        return;
+
+
+})
