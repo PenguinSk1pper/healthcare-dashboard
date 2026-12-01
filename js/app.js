@@ -294,20 +294,20 @@ evaluationFormular.addEventListener("submit", function(event) {
 });
 
 //Gallery
-let activeCategory = "all";
+let activeGalleryCategory = "all";
 let galleryContainer = document.querySelector("#gallery-grid");
-let filterButtons = document.querySelectorAll(".filter-btn");
+let galleryFilterButtons = document.querySelectorAll(".filter-btn");
 displayImgByFilter("all"); //Afiseaza automat pentru categoria initiala toate
 
-filterButtons.forEach(button => {
+galleryFilterButtons.forEach(button => {
     button.addEventListener("click", () => {
-        filterButtons.forEach(element => {
+        galleryFilterButtons.forEach(element => {
             element.classList.remove("active-btn");
         });
 
         button.classList.add("active-btn");
-        activeCategory = button.id.slice(button.id.lastIndexOf("-") + 1, button.id.length);
-        displayImgByFilter(activeCategory);
+        activeGalleryCategory = button.id.slice(button.id.lastIndexOf("-") + 1, button.id.length);
+        displayImgByFilter(activeGalleryCategory);
     });
 });
 
@@ -378,7 +378,7 @@ document.querySelector("#gallery-modal").addEventListener("click", (event) => {
 
 //Next image
 function nextImage() {
-    if (activeCategory == "all") {
+    if (activeGalleryCategory == "all") {
         if (currentImageIndex + 1 < galleryImages.length)
             return openModal(currentImageIndex + 1);
         return openModal(0);
@@ -386,14 +386,14 @@ function nextImage() {
 
     let index = currentImageIndex + 1;
     while (index < galleryImages.length) {
-        if (galleryImages[index].category == activeCategory)
+        if (galleryImages[index].category == activeGalleryCategory)
             return openModal(index);
 
         index++;
     }
 
     index = 0;
-    while (galleryImages[index].category != activeCategory) {
+    while (galleryImages[index].category != activeGalleryCategory) {
         index++;
     }
     return openModal(index);
@@ -410,7 +410,7 @@ document.addEventListener("keydown", (event) => {
 
 //Previous image
 function prevImage() {
-    if (activeCategory == "all") {
+    if (activeGalleryCategory == "all") {
         if (currentImageIndex - 1 >= 0)
             return openModal(currentImageIndex - 1);
         return openModal(galleryImages.length - 1);
@@ -418,14 +418,14 @@ function prevImage() {
 
     let index = currentImageIndex - 1;
     while (index >= 0) {
-        if (galleryImages[index].category == activeCategory)
+        if (galleryImages[index].category == activeGalleryCategory)
             return openModal(index);
 
         index--;
     }
 
     index = galleryImages.length - 1;
-    while (galleryImages[index].category != activeCategory) {
+    while (galleryImages[index].category != activeGalleryCategory) {
         index--;
     }
     return openModal(index);
@@ -441,10 +441,13 @@ document.addEventListener("keydown", (event) => {
 });
 
 //Appointments
+let specialties = [];
 let doctorsGrid = document.querySelector("#doctors-grid");
 doctorsGrid.style.display = "grid";
 doctors.forEach(doctor => {
     generateDoctorCard(doctor);
+    if (!specialties.includes(doctor.speciality))
+        specialties.push(doctor.speciality);
 });
 
 function generateDoctorCard(doctor) {
@@ -479,4 +482,41 @@ function generateDoctorCard(doctor) {
     card.append(cardInfo);
 
     doctorsGrid.append(card);
+}
+
+specialties.forEach(speciality => {
+    let button = document.createElement("button");
+    button.textContent = speciality;
+    button.type = "button";
+    button.classList.add("doctor-filter-btn");
+    document.querySelector("#doctor-filters").append(button);
+});
+
+let activeDoctorSpeciality = "Toti"; 
+let doctorsFilterButtons = document.querySelectorAll(".doctor-filter-btn");
+doctorsFilterButtons.forEach(button => {
+    button.addEventListener("click", () => {
+        doctorsFilterButtons.forEach(element => {
+            element.classList.remove("active-btn");
+        });
+
+        button.classList.add("active-btn");
+        activeDoctorSpeciality = button.textContent;
+        displayDoctorsByFilter(activeDoctorSpeciality);
+    });
+});
+
+function displayDoctorsByFilter (speciality) {
+    document.querySelector("#doctors-grid").innerHTML = "";
+
+        if (speciality === "Toti") {
+            doctors.forEach(doctor => {
+                generateDoctorCard(doctor);
+            });
+        } else {
+            doctors.forEach(doctor => {
+                if (doctor.speciality === speciality)
+                    generateDoctorCard(doctor);
+            });
+        }
 }
