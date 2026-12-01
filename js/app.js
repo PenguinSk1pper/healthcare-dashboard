@@ -439,3 +439,44 @@ document.addEventListener("keydown", (event) => {
     if (event.key == "ArrowLeft")
         prevImage();
 });
+
+//Appointments
+let doctorsGrid = document.querySelector("#doctors-grid");
+doctorsGrid.style.display = "grid";
+doctors.forEach(doctor => {
+    generateDoctorCard(doctor);
+});
+
+function generateDoctorCard(doctor) {
+    let card = document.createElement("div");
+    card.classList.add("doctor-card");
+
+    let cardImg = document.createElement("img");
+    cardImg.src = doctor.imgPath;
+    cardImg.alt = doctor.name;
+    cardImg.id = "doctor-card-img";
+
+    card.append(cardImg);
+
+    let cardInfo = document.createElement("div");
+    cardInfo.id = "doctor-card-info";
+
+    let name = document.createElement("h2");
+    name.textContent = doctor.name;
+    name.id = "doctor-name";
+    cardInfo.append(name);
+
+    let schedule = document.createElement("p");
+    schedule.textContent = `Program de lucru: ${doctor.schedule[0]} - ${doctor.schedule[1]}`;
+    schedule.id = "doctor-schedule";
+    cardInfo.append(schedule);
+
+    let speciality = document.createElement("p");
+    speciality.textContent = doctor.speciality
+    speciality.id = "doctor-speciality";
+    cardInfo.append(speciality);
+
+    card.append(cardInfo);
+
+    doctorsGrid.append(card);
+}

@@ -401,9 +401,6 @@ fieldset {
     color: #3d3935;
 }
 
-/* Appointments section */
-
-
 /* Gallery section */
 #gallery-container {
     display: flex;
@@ -453,7 +450,8 @@ fieldset {
     background-color: #ffc99a;
 }
 
-#gallery-filters > button.active-btn {
+#gallery-filters > button.active-btn,
+#doctor-filters > button.active-btn {
     background-color: #5D866C;
     color: #fff;
 }
@@ -617,6 +615,53 @@ fieldset {
 
 #doctor-filters > button:hover {
     background-color: #ffc99a;
+}
+
+#doctors-grid {
+    display: none;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.doctor-card {
+    display: flex;
+    height: 128px;
+    background-color: #f5f5f0;
+    border-radius: 12px;
+    overflow: hidden;
+    gap: 8px;
+    transition: background-color 0.2s;
+}
+
+#doctor-card-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 8px;
+    padding-top: 8px;
+}
+
+#doctor-name {
+    font-size: 2px;
+}
+
+#doctor-speciality {
+    border-top-right-radius: 12px;
+    padding: 4px;
+    color: #fff;
+    background-color: #5D866C;
+}
+
+#doctor-schedule {
+    
+}
+
+#doctor-card-img {
+    flex: 1;
+    width: 100%;
+    object-fit: cover;
+    border-radius: 12px;
 }
 
 /* Appointments form */
