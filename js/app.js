@@ -172,7 +172,7 @@ function computeScore(data) {
 
     if (data.imc >= 25 && data.imc < 30)
         score++;
-    else if (data.imc > 30)
+    else if (data.imc >= 30)
         score += 3;
 
     if (data.sex === "Barbat") {
@@ -509,7 +509,7 @@ function generateDoctorCard(doctor) {
     cardInfo.append(name);
 
     let schedule = document.createElement("p");
-    schedule.innerHTML = `Program de lucru:<br>${doctor.schedule[0]} - ${doctor.schedule[1]}`;
+    schedule.innerHTML = `Program de lucru:<br>${doctor.open} - ${doctor.close}`;
     schedule.id = "doctor-schedule";
     cardInfo.append(schedule);
 
@@ -561,10 +561,72 @@ function displayDoctorsByFilter (speciality) {
 }
 
 //Add doctors list in appointment formular select
+let appointmentFormularDoctors = document.querySelector("#appointment-doctor");
+doctors.forEach(doctor => {
+    let option = document.createElement("option");
+    option.value = doctor.name;
+    option.textContent = doctor.name;
+    appointmentFormularDoctors.append(option);
+});
 
+function timeToMinutes(text) {
+    let time = text.split(":");
+    return Number(time[0] * 60) + Number(time[1]);
+}
 
-//Add schedule hours in appointment formular select
+function minutesToTime(total) {
+    let hours = Math.floor(total / 60);
+    let minutes = total % 60;
 
+    if (hours < 10) 
+        hours = "0" + hours;
+    if (minutes < 10) 
+        minutes = "0" + minutes;
+
+    return hours + ':' + minutes;
+}
+
+function generateSlots(doctor, date) {
+    let slots = [];
+    let start = timeToMinutes(doctor.open);
+    let end = timeToMinutes(doctor.close);
+
+    let appointments = loadData("appointments");
+    if (!appointments)
+        appointments = [];
+
+    let taken = appointments.filter(a => a.doctor === doctor.name && a.date === date).map(a => a.time);
+
+    for (let t = start; t + doctor.time <= end; t += doctor.time) {
+        let slot = minutesToTime(t);
+        if (!taken.includes(slot))
+            slots.push(slot);
+    }
+
+    return slots;
+}
+
+const appointmentDoctorSelect = document.querySelector("#appointment-doctor");
+const appointmentDateInput = document.querySelector("#appointment-date");
+const appointmentTimeSelect = document.querySelector("#appointment-time");
+
+function fillTimeSelect() {
+    appointmentTimeSelect.innerHTML = '<option value="">Alege ora</option>';
+
+    let doctor = doctors.find(d => d.name === appointmentDoctorSelect.value);
+    if (!doctor || appointmentDateInput.value === "")
+        return;
+
+    generateSlots(doctor, appointmentDateInput.value).forEach(slot => {
+        let option = document.createElement("option");
+        option.value = slot;
+        option.textContent = slot;
+        appointmentTimeSelect.append(option);
+    });
+}
+
+appointmentDoctorSelect.addEventListener("change", fillTimeSelect);
+appointmentDateInput.addEventListener("change", fillTimeSelect);
 
 //Appointments form validating
 const appointmentFormular = document.querySelector("#appointments-formular");
@@ -574,5 +636,19 @@ appointmentFormular.addEventListener("submit", function(event) {
     if (!checkValidity(appointmentFormular))
         return;
 
+    let appointments = loadData("appointments");
+    if (!appointments)
+        appointments = [];
 
+    appointments.push({
+        doctor: appointmentDoctorSelect.value,
+        date: appointmentDateInput.value,
+        time: appointmentTimeSelect.value,
+        name: document.querySelector("#patient-name").value.trim(),
+        phone: document.querySelector("#patient-phone").value.trim()
+    })
+
+    saveData("appointments", appointments);
+
+    fillTimeSelect();
 })
