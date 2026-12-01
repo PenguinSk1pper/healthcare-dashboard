@@ -79,6 +79,7 @@ const doctors = [
         speciality: "Endocrinolog",
         workdays: ["luni", "marti", "miercuri", "joi", "vineri"],
         schedule: ["12:00", "18:00"],
+        imgPath: "/img/doctor-1.jpg",
         time: 20
     },
     {
@@ -86,6 +87,7 @@ const doctors = [
         speciality: "Medic de familie",
         workdays: ["luni", "marti", "miercuri", "joi", "vineri"],
         schedule: ["12:00", "18:00"],
+        imgPath: "/img/doctor-2.jpg",
         time: 15
     },
     {
@@ -93,6 +95,7 @@ const doctors = [
         speciality: "Nutritionist",
         workdays: ["luni", "miercuri", "vineri"],
         schedule: ["12:00", "18:00"],
+        imgPath: "/img/doctor-3.jpg",
         time: 30
     },
     {
@@ -100,6 +103,7 @@ const doctors = [
         speciality: "Cardiolog",
         workdays: ["marti", "joi"],
         schedule: ["12:00", "18:00"],
+        imgPath: "/img/doctor-4.jpg",
         time: 20
     },
     {
@@ -107,6 +111,7 @@ const doctors = [
         speciality: "Oftalmolog",
         workdays: ["luni", "marti", "miercuri", "joi"],
         schedule: ["12:00", "18:00"],
+        imgPath: "/img/doctor-5.jpg",
         time: 20
     }
 ];
