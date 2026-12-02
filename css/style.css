@@ -456,6 +456,11 @@ fieldset {
     color: #fff;
 }
 
+#gallery-filters > button.active-btn:hover,
+#doctor-filters > button.active-btn:hover {
+    background-color: #5D866C;
+}
+
 /* Modal */
 #gallery-modal {
     display: none;
@@ -654,10 +659,6 @@ fieldset {
     padding-top: 8px;
 }
 
-#doctor-name {
-    font-size: 2px;
-}
-
 #doctor-speciality {
     border-radius: 12px 0 12px 0;
     padding: 4px;
@@ -703,6 +704,47 @@ fieldset {
 
 #appointment-submit:hover {
     background-color: #80a58f;
+}
+
+/* Upcoming appointment */
+#upcoming-content {
+    flex-direction: column;
+    gap: 10px;
+}
+
+#appointment-number {
+    align-self: flex-start;
+    padding: 4px 12px;
+    border-radius: 16px;
+    background-color: #5D866C;
+    color: #fff;
+    font-size: 13px;
+}
+
+.upcoming-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 16px;
+    background-color: #ffc99a;
+    border-radius: 8px;
+    font-size: 14px;
+    color: #3d3935;
+}
+
+.upcoming-label {
+    color: #77716b;
+}
+
+.upcoming-row span:last-child {
+    font-weight: 600;
+    text-align: right;
+}
+
+#upcoming-created {
+    font-size: 12px;
+    color: #77716b;
 }
 
 #appointments-list {

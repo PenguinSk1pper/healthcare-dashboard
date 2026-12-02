@@ -78,7 +78,8 @@ const doctors = [
         name: "Ana Popescu",
         speciality: "Endocrinolog",
         workdays: ["luni", "marti", "miercuri", "joi", "vineri"],
-        schedule: ["12:00", "18:00"],
+        open: "08:00",
+        close: "14:00",
         imgPath: "/img/doctor-1.jpg",
         time: 20
     },
@@ -86,7 +87,8 @@ const doctors = [
         name: "Ion Rusu",
         speciality: "Medic de familie",
         workdays: ["luni", "marti", "miercuri", "joi", "vineri"],
-        schedule: ["12:00", "18:00"],
+        open: "08:00",
+        close: "16:00",
         imgPath: "/img/doctor-2.jpg",
         time: 15
     },
@@ -94,7 +96,8 @@ const doctors = [
         name: "Elena Ciobanu",
         speciality: "Nutritionist",
         workdays: ["luni", "miercuri", "vineri"],
-        schedule: ["12:00", "18:00"],
+        open: "10:00",
+        close: "16:00",
         imgPath: "/img/doctor-3.jpg",
         time: 30
     },
@@ -102,7 +105,8 @@ const doctors = [
         name: "Victor Lungu",
         speciality: "Cardiolog",
         workdays: ["marti", "joi"],
-        schedule: ["12:00", "18:00"],
+        open: "09:00",
+        close: "13:00",
         imgPath: "/img/doctor-4.jpg",
         time: 20
     },
@@ -110,7 +114,8 @@ const doctors = [
         name: "Maria Turcanu",
         speciality: "Oftalmolog",
         workdays: ["luni", "marti", "miercuri", "joi"],
-        schedule: ["12:00", "18:00"],
+        open: "12:00",
+        close: "18:00",
         imgPath: "/img/doctor-5.jpg",
         time: 20
     }
