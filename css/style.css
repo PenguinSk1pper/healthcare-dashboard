@@ -673,6 +673,20 @@ fieldset {
 }
 
 /* Appointments form */
+
+#tel-default-value {
+    font-size: 14px;
+    color: #3a3a3a;
+    padding: 0 8px;
+}
+
+#appointment-form-tel {
+    display: flex;
+    align-items: center;
+    background-color: #f5f5f0;
+    border-radius: 12px;
+}
+
 #appointment-submit {
     width: 100%;
     min-height: 42px;
