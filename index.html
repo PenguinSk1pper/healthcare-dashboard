@@ -278,7 +278,7 @@
 
                             <div class="form-group">
                                 <label for="patient-phone" class="field-title">Telefon</label>
-                                <input type="tel" id="patient-phone" name="patient-phone" value="+373 ">
+                                <input type="tel" id="patient-phone" name="patient-phone" value="+373" required>
                             </div>
                         </div>
 
@@ -292,14 +292,14 @@
 
                             <div class="form-group">
                                 <label for="appointment-date" class="field-title">Data consultatiei</label>
-                                <input type="date" id="appointment-date" name="appointment-date" required>
+                                <input type="date" id="appointment-date" name="appointment-date" required disabled>
                             </div>
                         </div>
 
                         <div class="form-row">
                             <div class="form-group">
                                 <label for="appointment-time" class="field-title">Ora</label>
-                                <select name="appointment-time" id="appointment-time">
+                                <select name="appointment-time" id="appointment-time" required>
                                     <option value="">Alege ora</option>
                                 </select>
                             </div>
@@ -354,6 +354,8 @@
                     <div id="appointments-list-block">
                         <h2>Inregistrarile mele</h2>
                         <p class="placeholder" id="appointments-list-placeholder">Nu exista inregistrari.</p>
+
+                        <div id="appointments-list"></div>
                     </div>
                 </div>
             </div>

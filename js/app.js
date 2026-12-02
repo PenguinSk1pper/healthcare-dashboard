@@ -625,7 +625,14 @@ function fillTimeSelect() {
     });
 }
 
-appointmentDoctorSelect.addEventListener("change", fillTimeSelect);
+appointmentDoctorSelect.addEventListener("change", () => {
+    if (appointmentDoctorSelect.value === "")
+        appointmentDateInput.disabled = true;
+    else
+        appointmentDateInput.disabled = false;
+    appointmentDateInput.value = "";
+    fillTimeSelect();
+});
 appointmentDateInput.addEventListener("change", fillTimeSelect);
 
 //Appointments form validating
@@ -640,7 +647,12 @@ appointmentFormular.addEventListener("submit", function(event) {
     if (!appointments)
         appointments = [];
 
+    let lastNumber = loadData("lastAppointmentNumber") || 0;
+    lastNumber++;
+    saveData("lastAppointmentNumber", lastNumber);
+
     appointments.push({
+        id: "INR-" + String(lastNumber).padStart(4, "0"),
         doctor: appointmentDoctorSelect.value,
         date: appointmentDateInput.value,
         time: appointmentTimeSelect.value,
@@ -649,6 +661,69 @@ appointmentFormular.addEventListener("submit", function(event) {
     })
 
     saveData("appointments", appointments);
+    renderAppointmentsList();
 
+    appointmentFormular.reset();
     fillTimeSelect();
-})
+});
+
+function renderAppointmentsList() {
+    let list = document.querySelector("#appointments-list");
+    let placeholder = document.querySelector("#appointments-list-placeholder");
+    let appointments = loadData("appointments") || [];
+
+    list.innerHTML = "";
+    if (appointments.length === 0)
+        placeholder.style.display = "block";
+    else
+        placeholder.style.display = "none";
+
+    appointments.forEach(appointment => {
+        let item = document.createElement("div");
+        item.classList.add("appointment-item");
+
+        let id = document.createElement("span");
+        id.textContent = appointment.id
+        id.classList.add("appointment-id");
+
+        let info = document.createElement("div");
+        info.classList.add("appointment-info");
+
+        let title = document.createElement("h3");
+        title.textContent = appointment.doctor;
+
+        let when = document.createElement("p");
+        let date = appointment.date.split("-");
+        when.textContent = `${date[0]}.${date[1]}.${date[2]}, ${appointment.time}`;
+
+        info.append(title, when);
+
+        let cancelButton = document.createElement("button");
+        cancelButton.type = "button";
+        cancelButton.classList.add("cancel-btn");
+        cancelButton.textContent = "Anulează";
+        cancelButton.id = appointment.id;
+
+        item.append(id, info, cancelButton);
+        list.append(item);
+    });
+}
+
+document.querySelector("#appointments-list").addEventListener("click", (event) => {
+    if (!event.target.classList.contains("cancel-btn"))
+        return;
+
+    if (!confirm("Anulați această înregistrare?"))
+        return;
+
+    let appointments = [];
+    if (loadData("appointments"))
+        appointments = loadData("appointments");
+    appointments = appointments.filter(a => a.id !== event.target.id);
+    saveData("appointments", appointments);
+
+    renderAppointmentsList();
+    fillTimeSelect();
+});
+
+renderAppointmentsList();
