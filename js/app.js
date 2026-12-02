@@ -94,7 +94,7 @@ function checkValidity(formular) {
             message = "Câmpul este obligatoriu!";
         else if (field.type === "text" && (value.length < 3 || value.length > 50 || !suntDoarLitere(value)))
             message = "Introduceți între 3 și 50 de litere!";
-        else if (field.type === "tel" && field.value.trim().length !== 12)
+        else if (field.type === "tel" && field.value.trim().length !== 8)
             message = "Format: +373 urmat de 8 cifre!";
         else if (field.type === "number" && value !== "" &&
                  (Number(value) < Number(field.min) || Number(value) > Number(field.max)))
@@ -586,6 +586,11 @@ function minutesToTime(total) {
     return hours + ':' + minutes;
 }
 
+function formatDate(isoDate) {
+    let date = isoDate.split("-");
+    return `${date[2]}.${date[1]}.${date[0]}`;
+}
+
 function generateSlots(doctor, date) {
     let slots = [];
     let start = timeToMinutes(doctor.open);
@@ -604,6 +609,70 @@ function generateSlots(doctor, date) {
     }
 
     return slots;
+}
+
+function daysUntil(isoDate) {
+    let date = isoDate.split("-").map(Number);
+    let target = new Date(date[0], date[1] - 1, date[2]);
+
+    let now = new Date();
+    let today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+
+    return Math.round((target - today) / 86400000);
+}
+
+function getNextAppointment() {
+    let appointments = [];
+    if(loadData("appointments"))
+        appointments = loadData("appointments");
+
+    let now = new Date();
+    let future = appointments.filter(ap => {
+        let date = ap.date.split("-").map(Number);
+        let time = ap.time.split(":").map(Number);
+        return new Date(date[0], date[1] - 1, date[2], time[0], time[1]) >= now;
+    });
+
+    future.sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
+    if (future[0])
+        return future[0];
+    return null;
+}
+
+function renderUpcoming(appointment) {
+    let placeholder = document.querySelector("#upcoming-placeholder");
+    let content = document.querySelector("#upcoming-content");
+
+    if (!appointment) {
+        placeholder.style.display = "block";
+        content.style.display = "none";
+        return;
+    }
+
+    placeholder.style.display = "none";
+    content.style.display = "flex";
+
+    let arrival = minutesToTime(timeToMinutes(appointment.time) - 15);
+    let days = daysUntil(appointment.date);
+
+    document.querySelector("#appointment-number").textContent = appointment.id;
+    document.querySelector("#upcoming-doctor").textContent = "dr. " + appointment.doctor;
+    document.querySelector("#upcoming-date").textContent = formatDate(appointment.date);
+    document.querySelector("#upcoming-time").textContent = appointment.time;
+    document.querySelector("#upcoming-arrival").textContent = arrival;
+
+    let text = days + " zile";
+    if (days === 0)
+        text = "astăzi";
+    else if (days === 1)
+        text = "mâine";
+
+    document.querySelector("#upcoming-days").textContent = text;
+
+    if (appointment.createdAt) {
+        let created = new Date(appointment.createdAt);
+        document.querySelector("#upcoming-created").textContent = "Inregistrat la " + created.toLocaleString("ro-RO");
+    }
 }
 
 const appointmentDoctorSelect = document.querySelector("#appointment-doctor");
@@ -635,7 +704,7 @@ appointmentDoctorSelect.addEventListener("change", () => {
 });
 appointmentDateInput.addEventListener("change", fillTimeSelect);
 
-//Appointments form validating
+//Appointments form
 const appointmentFormular = document.querySelector("#appointments-formular");
 appointmentFormular.addEventListener("submit", function(event) {
     event.preventDefault();
@@ -651,19 +720,24 @@ appointmentFormular.addEventListener("submit", function(event) {
     lastNumber++;
     saveData("lastAppointmentNumber", lastNumber);
 
-    appointments.push({
+    let newAppointment = {
         id: "INR-" + String(lastNumber).padStart(4, "0"),
         doctor: appointmentDoctorSelect.value,
         date: appointmentDateInput.value,
         time: appointmentTimeSelect.value,
         name: document.querySelector("#patient-name").value.trim(),
-        phone: document.querySelector("#patient-phone").value.trim()
-    })
+        phone: document.querySelector("#patient-phone").value.trim(),
+        createdAt: new Date().toISOString()
+    };
+    appointments.push(newAppointment);
 
     saveData("appointments", appointments);
     renderAppointmentsList();
+    renderUpcoming(newAppointment);
+    document.querySelector("#reminder-suggestion").style.display = "flex";
 
     appointmentFormular.reset();
+    appointmentDateInput.disabled = true;
     fillTimeSelect();
 });
 
@@ -693,8 +767,7 @@ function renderAppointmentsList() {
         title.textContent = appointment.doctor;
 
         let when = document.createElement("p");
-        let date = appointment.date.split("-");
-        when.textContent = `${date[0]}.${date[1]}.${date[2]}, ${appointment.time}`;
+        when.textContent = `${formatDate(appointment.date)}, ${appointment.time}`;
 
         info.append(title, when);
 
@@ -723,7 +796,9 @@ document.querySelector("#appointments-list").addEventListener("click", (event) =
     saveData("appointments", appointments);
 
     renderAppointmentsList();
+    renderUpcoming(getNextAppointment());
     fillTimeSelect();
 });
 
 renderAppointmentsList();
+renderUpcoming(getNextAppointment());
