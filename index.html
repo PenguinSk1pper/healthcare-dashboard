@@ -23,10 +23,30 @@
     </aside>
 
     <main>
+        <div id="reminder-modal">
+            <div id="reminder-modal-content">
+                <p id="reminder-modal-type"></p>
+                <h2 id="reminder-modal-title"></h2>
+
+                <div id="reminder-modal-buttons">
+                    <button type="button" id="reminder-done">Efectuat</button>
+                    <button type="button" id="reminder-snooze">Amână 10 min</button>
+                    <button type="button" id="reminder-close">Închide</button>
+                </div>
+            </div>
+        </div>
+
+        <audio id="reminder-audio" src="sounds/alert.mp3" preload="auto"></audio>
+
         <section id="evaluation">
             <div class="section-title">
                 <h1>Evaluarea riscului de diabet</h1>
                 <p id="current-date">14 Noiembrie 2026</p>
+            </div>
+
+            <div id="slider">
+                <div id="slider-slides"></div>
+                <div id="slider-dots"></div>
             </div>
 
             <div id="evaluation-layout">
@@ -348,7 +368,7 @@
                     <div id="reminder-suggestion">
                         <p>Doriti sa creati un memento cu o ora inainte de consultatie?</p>
 
-                        <div class="suggestion-buttons">
+                        <div id="suggestion-buttons">
                             <button type="button" id="suggestion-accept">Da, creeaza</button>
                             <button type="button" id="suggestion-decline">Nu, multumesc</button>
                         </div>
@@ -478,21 +498,6 @@
                     <div id="reminders-list"></div>
                 </div>
             </div>
-
-            <div id="reminder-modal">
-                <div id="reminder-modal-content">
-                    <p id="reminder-modal-type"></p>
-                    <h2 id="reminder-modal-title"></h2>
-
-                    <div id="reminder-modal-buttons">
-                        <button type="button" id="reminder-done">Efectuat</button>
-                        <button type="button" id="reminder-snooze">Amână 10 min</button>
-                        <button type="button" id="reminder-close">Închide</button>
-                    </div>
-                </div>
-            </div>
-
-            <audio id="reminder-audio" src="sounds/alert.mp3" preload="auto"></audio>
         </section>
     </main>
 

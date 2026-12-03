@@ -417,6 +417,9 @@ document.querySelector("#gallery-modal").addEventListener("click", (event) => {
 
 //Next image
 function nextImage() {
+    if (document.querySelector("#gallery-modal").style.display !== "flex")
+        return;
+
     if (activeGalleryCategory == "all") {
         if (currentImageIndex + 1 < galleryImages.length)
             return openModal(currentImageIndex + 1);
@@ -449,6 +452,9 @@ document.addEventListener("keydown", (event) => {
 
 //Previous image
 function prevImage() {
+    if (document.querySelector("#gallery-modal").style.display !== "flex")
+        return;
+
     if (activeGalleryCategory == "all") {
         if (currentImageIndex - 1 >= 0)
             return openModal(currentImageIndex - 1);
@@ -777,6 +783,7 @@ appointmentFormular.addEventListener("submit", function(event) {
     saveData("appointments", appointments);
     renderAppointmentsList();
     renderUpcoming(newAppointment);
+    appointmentForReminder = newAppointment;
     document.querySelector("#reminder-suggestion").style.display = "flex";
 
     appointmentFormular.reset();
@@ -867,20 +874,18 @@ function saveReminders(reminders) {
 }
 
 function toDatetimeLocal(date) {
-    function toDatetimeLocal(date) {
-        let year = date.getFullYear();
-        let month = date.getMonth() + 1;
-        let day = date.getDate();
-        let hours = date.getHours();
-        let minutes = date.getMinutes();
+    let year = date.getFullYear();
+    let month = date.getMonth() + 1;
+    let day = date.getDate();
+    let hours = date.getHours();
+    let minutes = date.getMinutes();
 
-        if (month < 10) month = "0" + month;
-        if (day < 10) day = "0" + day;
-        if (hours < 10) hours = "0" + hours;
-        if (minutes < 10) minutes = "0" + minutes;
+    if (month < 10) month = "0" + month;
+    if (day < 10) day = "0" + day;
+    if (hours < 10) hours = "0" + hours;
+    if (minutes < 10) minutes = "0" + minutes;
 
-        return `${year}-${month}-${day}T${hours}:${minutes}`;
-    }
+    return `${year}-${month}-${day}T${hours}:${minutes}`;
 }
 
 function getReminderTime(reminder) {
@@ -1021,6 +1026,9 @@ function renderReminders() {
         let info = document.createElement("div");
         info.classList.add("reminder-info");
 
+        let head = document.createElement("div");
+        head.classList.add("reminder-head");
+
         let type = document.createElement("span");
         type.classList.add("reminder-type");
         type.textContent = reminder.type;
@@ -1028,9 +1036,15 @@ function renderReminders() {
         let title = document.createElement("h3");
         title.textContent = reminder.title;
 
+        head.append(type, title);
+
         let when = document.createElement("p");
-        let repeatText = reminder.repeat === "daily" ? "zilnic" : "o singură dată";
-        when.textContent = `${formatDate(local.slice(0, 10))}, ${local.slice(11)} · ${repeatText}`;
+        let repeatText;
+        if (reminder.repeat === "daily")
+            repeatText = "zilnic";
+        else
+            repeatText = "o singura data";
+        when.textContent = `${formatDate(local.slice(0, 10))}, ${local.slice(11)} - ${repeatText}`;
 
         let left = document.createElement("p");
         left.classList.add("reminder-left");
@@ -1041,12 +1055,12 @@ function renderReminders() {
         else
             left.textContent = formatTimeLeft(time);
 
-        info.append(type, title, when, left);
+        info.append(head, when, left);
 
         let deleteButton = document.createElement("button");
         deleteButton.type = "button";
         deleteButton.classList.add("delete-btn");
-        deleteButton.textContent = "Șterge";
+        deleteButton.textContent = "Sterge";
         deleteButton.dataset.id = reminder.id;
 
         item.append(info, deleteButton);
@@ -1138,8 +1152,6 @@ enableSoundBtn.addEventListener("click", () => {
         reminderSoundEnabled = true;
         enableSoundBtn.classList.add("sound-on");
         enableSoundBtn.textContent = "Sunet activat";
-    }).catch(() => {
-        alert("Sunetul nu a putut fi redat. Verifică dacă există fișierul sounds/alert.mp3.");
     });
 });
 
@@ -1156,7 +1168,7 @@ document.querySelector("#suggestion-accept").addEventListener("click", () => {
     let when = new Date(date[0], date[1] - 1, date[2], time[0] - 1, time[1]); // cu o ora inainte
 
     if (when <= new Date()) {
-        alert("Consultația are loc peste mai puțin de o oră, memento-ul nu mai poate fi creat.");
+        alert("Consultatia are loc peste mai putin de o ora, memento-ul nu mai poate fi creat.");
     } else {
         let reminders = loadReminders();
         reminders.push({
@@ -1181,3 +1193,77 @@ markMissedReminders();
 renderReminders();
 setInterval(checkReminders, 30000);
 setInterval(renderReminders, 60000);
+
+//Slider
+const sliderSlides = document.querySelector("#slider-slides");
+const sliderDots = document.querySelector("#slider-dots");
+const slider = document.querySelector("#slider");
+
+let currentSlide = 0;
+let sliderTimer = null;
+
+function buildSlider() {
+    galleryImages.forEach((image, index) => {
+        let slide = document.createElement("div");
+        slide.classList.add("slide");
+
+        let img = document.createElement("img");
+        img.src = image.path;
+        img.alt = image.title;
+        img.onerror = () => {
+            img.onerror = null;
+            img.src = "img/placeholder.jpg";
+        };
+
+        let caption = document.createElement("span");
+        caption.classList.add("slide-caption");
+        caption.textContent = image.title;
+
+        slide.append(img, caption);
+        sliderSlides.append(slide);
+
+        let dot = document.createElement("button");
+        dot.type = "button";
+        dot.classList.add("slider-dot");
+        dot.setAttribute("aria-label", "Imaginea " + (index + 1));
+        dot.addEventListener("click", () => {
+            showSlide(index);
+            startSlider();
+        });
+        sliderDots.append(dot);
+    });
+}
+
+function showSlide(index) {
+    let slides = sliderSlides.querySelectorAll(".slide");
+    let dots = sliderDots.querySelectorAll(".slider-dot");
+
+    if (index >= slides.length)
+        index = 0;
+    if (index < 0)
+        index = slides.length - 1;
+
+    slides.forEach(slide => slide.classList.remove("active"));
+    dots.forEach(dot => dot.classList.remove("active"));
+
+    slides[index].classList.add("active");
+    dots[index].classList.add("active");
+    currentSlide = index;
+}
+
+function startSlider() {
+    stopSlider();
+    sliderTimer = setInterval(() => showSlide(currentSlide + 1), 4000);
+}
+
+function stopSlider() {
+    clearInterval(sliderTimer);
+    sliderTimer = null;
+}
+
+slider.addEventListener("mouseenter", stopSlider);
+slider.addEventListener("mouseleave", startSlider);
+
+buildSlider();
+showSlide(0);
+startSlider();
