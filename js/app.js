@@ -895,13 +895,13 @@ function validateReminderForm() {
 
     let titleValue = title.value.trim();
     check(title, titleValue.length < 3 || titleValue.length > 40
-        ? "Titlul trebuie să aibă între 3 și 40 de caractere!" : "");
+        ? "Titlul trebuie sa aiba intre 3 și 40 de caractere!" : "");
 
     let datetimeMessage = "";
     if (datetime.value === "")
-        datetimeMessage = "Alege data și ora!";
+        datetimeMessage = "Alege data si ora!";
     else if (new Date(datetime.value) <= new Date())
-        datetimeMessage = "Data și ora trebuie să fie în viitor!";
+        datetimeMessage = "Data si ora trebuie să fie în viitor!";
     check(datetime, datetimeMessage);
 
     check(repeat, repeat.value === "" ? "Alege repetarea!" : "");
@@ -912,3 +912,229 @@ function validateReminderForm() {
 
     return valid;
 }
+
+//eroarea dispare cand utilizatorul corecteaza campul
+reminderForm.addEventListener("input", (event) => {
+    if (event.target.type === "checkbox")
+        setError(document.querySelector("#reminder-notify-group .radio-row"), "");
+    else if (event.target.classList.contains("input-error"))
+        setError(event.target, "");
+});
+
+reminderForm.addEventListener("change", (event) => {
+    if (event.target.type === "checkbox")
+        setError(document.querySelector("#reminder-notify-group .radio-row"), "");
+    else if (event.target.classList.contains("input-error"))
+        setError(event.target, "");
+});
+
+//Crearea memento
+reminderForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    if (!validateReminderForm())
+        return;
+
+    let reminders = loadReminders();
+    reminders.push({
+        id: Date.now(),
+        type: document.querySelector("#reminder-type").value,
+        title: document.querySelector("#reminder-title").value.trim(),
+        datetime: document.querySelector("#reminder-datetime").value,
+        repeat: document.querySelector("#reminder-repeat").value,
+        visual: document.querySelector("#notify-visual").checked,
+        sound: document.querySelector("#notify-sound").checked,
+        status: "active",
+        snoozeUntil: null
+    });
+
+    saveReminders(reminders);
+    reminderForm.reset();
+    renderReminders();
+});
+
+function renderReminders() {
+    let list = document.querySelector("#reminders-list");
+    let placeholder = document.querySelector("#reminders-list-placeholder");
+    let reminders = loadReminders();
+
+    reminders.sort((a, b) => getReminderTime(a) - getReminderTime(b));
+
+    list.innerHTML = "";
+    if (reminders.length === 0)
+        placeholder.style.display = "block";
+    else
+        placeholder.style.display = "none";
+
+    reminders.forEach(reminder => {
+        let time = getReminderTime(reminder);
+        let local = toDatetimeLocal(time);
+
+        let item = document.createElement("div");
+        item.classList.add("reminder-item");
+        if (reminder.status !== "active")
+            item.classList.add(reminder.status);
+
+        let info = document.createElement("div");
+        info.classList.add("reminder-info");
+
+        let type = document.createElement("span");
+        type.classList.add("reminder-type");
+        type.textContent = reminder.type;
+
+        let title = document.createElement("h3");
+        title.textContent = reminder.title;
+
+        let when = document.createElement("p");
+        let repeatText = reminder.repeat === "daily" ? "zilnic" : "o singură dată";
+        when.textContent = `${formatDate(local.slice(0, 10))}, ${local.slice(11)} · ${repeatText}`;
+
+        let left = document.createElement("p");
+        left.classList.add("reminder-left");
+        if (reminder.status === "missed")
+            left.textContent = "Ratat";
+        else if (reminder.status === "done")
+            left.textContent = "Efectuat";
+        else
+            left.textContent = formatTimeLeft(time);
+
+        info.append(type, title, when, left);
+
+        let deleteButton = document.createElement("button");
+        deleteButton.type = "button";
+        deleteButton.classList.add("delete-btn");
+        deleteButton.textContent = "Șterge";
+        deleteButton.dataset.id = reminder.id;
+
+        item.append(info, deleteButton);
+        list.append(item);
+    });
+}
+
+document.querySelector("#reminders-list").addEventListener("click", (event) => {
+    if (!event.target.classList.contains("delete-btn"))
+        return;
+
+    let reminders = loadReminders().filter(r => String(r.id) !== event.target.dataset.id);
+    saveReminders(reminders);
+    renderReminders();
+});
+
+function checkReminders() {
+    if (activeReminderId !== null) // o fereastra e deja deschisa
+        return;
+
+    let now = new Date();
+    let due = loadReminders().find(r => r.status === "active" && getReminderTime(r) <= now);
+
+    if (due)
+        showReminderModal(due);
+}
+
+function showReminderModal(reminder) {
+    activeReminderId = reminder.id;
+
+    document.querySelector("#reminder-modal-type").textContent = reminder.type;
+    document.querySelector("#reminder-modal-title").textContent = reminder.title;
+    reminderModal.style.display = "flex";
+
+    if (reminder.sound && reminderSoundEnabled) {
+        reminderAudio.currentTime = 0;
+        reminderAudio.play().catch(() => {});
+    }
+}
+
+function closeReminderModal(action) {
+    let reminders = loadReminders();
+    let reminder = reminders.find(r => r.id === activeReminderId);
+
+    if (reminder) {
+        if (action === "snooze") {
+            reminder.snoozeUntil = toDatetimeLocal(new Date(Date.now() + 10 * 60000));
+        } else if (reminder.repeat === "daily") {
+            rescheduleDaily(reminder);
+        } else {
+            reminder.status = "done";
+            reminder.snoozeUntil = null;
+        }
+        saveReminders(reminders);
+    }
+
+    reminderAudio.pause();
+    reminderAudio.currentTime = 0;
+    reminderModal.style.display = "none";
+    activeReminderId = null;
+    renderReminders();
+}
+
+document.querySelector("#reminder-done").addEventListener("click", () => closeReminderModal("done"));
+document.querySelector("#reminder-snooze").addEventListener("click", () => closeReminderModal("snooze"));
+document.querySelector("#reminder-close").addEventListener("click", () => closeReminderModal("close"));
+
+function markMissedReminders() {
+    let reminders = loadReminders();
+    let now = new Date();
+
+    reminders.forEach(reminder => {
+        if (reminder.status !== "active" || getReminderTime(reminder) >= now)
+            return;
+
+        if (reminder.repeat === "daily")
+            rescheduleDaily(reminder);
+        else
+            reminder.status = "missed";
+    });
+
+    saveReminders(reminders);
+}
+
+enableSoundBtn.addEventListener("click", () => {
+    reminderAudio.play().then(() => {
+        reminderAudio.pause();
+        reminderAudio.currentTime = 0;
+        reminderSoundEnabled = true;
+        enableSoundBtn.classList.add("sound-on");
+        enableSoundBtn.textContent = "Sunet activat";
+    }).catch(() => {
+        alert("Sunetul nu a putut fi redat. Verifică dacă există fișierul sounds/alert.mp3.");
+    });
+});
+
+document.querySelector("#suggestion-decline").addEventListener("click", () => {
+    document.querySelector("#reminder-suggestion").style.display = "none";
+});
+
+document.querySelector("#suggestion-accept").addEventListener("click", () => {
+    if (!appointmentForReminder)
+        return;
+
+    let date = appointmentForReminder.date.split("-").map(Number);
+    let time = appointmentForReminder.time.split(":").map(Number);
+    let when = new Date(date[0], date[1] - 1, date[2], time[0] - 1, time[1]); // cu o ora inainte
+
+    if (when <= new Date()) {
+        alert("Consultația are loc peste mai puțin de o oră, memento-ul nu mai poate fi creat.");
+    } else {
+        let reminders = loadReminders();
+        reminders.push({
+            id: Date.now(),
+            type: "Consultație",
+            title: "Consultație la dr. " + appointmentForReminder.doctor,
+            datetime: toDatetimeLocal(when),
+            repeat: "once",
+            visual: true,
+            sound: true,
+            status: "active",
+            snoozeUntil: null
+        });
+        saveReminders(reminders);
+        renderReminders();
+    }
+
+    document.querySelector("#reminder-suggestion").style.display = "none";
+});
+
+markMissedReminders();
+renderReminders();
+setInterval(checkReminders, 30000);
+setInterval(renderReminders, 60000);
