@@ -839,3 +839,76 @@ function toDatetimeLocal(date) {
         return `${year}-${month}-${day}T${hours}:${minutes}`;
     }
 }
+
+function getReminderTime(reminder) {
+    return new Date(reminder.snoozeUntil || reminder.datetime);
+}
+
+function formatTimeLeft(date) {
+    let minutes = Math.floor((date - new Date()) / 60000);
+    if (minutes < 1)
+        return "acum";
+
+    let days = Math.floor(minutes / 1440);
+    let hours = Math.floor((minutes % 1440) / 60);
+    let mins = minutes % 60;
+
+    let text = "peste";
+    if (days > 0)
+        text += ` ${days} z`;
+    if (hours > 0)
+        text += ` ${hours} h`;
+    if (mins > 0 && days === 0)
+        text += ` ${mins} min`;
+
+    return text;
+}
+
+function rescheduleDaily(reminder) {
+    let next = new Date(reminder.datetime);
+    let now = new Date();
+
+    do {
+        next.setDate(next.getDate() + 1);
+    } while (next <= now);
+
+    reminder.datetime = toDatetimeLocal(next);
+    reminder.snoozeUntil = null;
+}
+
+function validateReminderForm() {
+    let valid = true;
+
+    let type = document.querySelector("#reminder-type");
+    let title = document.querySelector("#reminder-title");
+    let datetime = document.querySelector("#reminder-datetime");
+    let repeat = document.querySelector("#reminder-repeat");
+    let notifyRow = document.querySelector("#reminder-notify-group .radio-row");
+
+    function check(field, message) {
+        setError(field, message);
+        if (message)
+            valid = false;
+    }
+
+    check(type, type.value === "" ? "Alege tipul memento-ului!" : "");
+
+    let titleValue = title.value.trim();
+    check(title, titleValue.length < 3 || titleValue.length > 40
+        ? "Titlul trebuie să aibă între 3 și 40 de caractere!" : "");
+
+    let datetimeMessage = "";
+    if (datetime.value === "")
+        datetimeMessage = "Alege data și ora!";
+    else if (new Date(datetime.value) <= new Date())
+        datetimeMessage = "Data și ora trebuie să fie în viitor!";
+    check(datetime, datetimeMessage);
+
+    check(repeat, repeat.value === "" ? "Alege repetarea!" : "");
+
+    let anyNotify = document.querySelector("#notify-visual").checked ||
+                    document.querySelector("#notify-sound").checked;
+    check(notifyRow, anyNotify ? "" : "Bifează cel puțin un tip de notificare!");
+
+    return valid;
+}
