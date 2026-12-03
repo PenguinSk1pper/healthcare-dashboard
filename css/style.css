@@ -9,7 +9,7 @@ body {
     min-height: 100vh;
     display: flex;
     font-family: 'Outfit', sans-serif;
-    background-color: #f5f5f0;
+    background-color: #edf6f9;
 }
 
 h1, h2, p {
@@ -39,6 +39,11 @@ input[type=number] {
   appearance: textfield;
 }
 
+select:focus {
+    border: none;
+    outline: none;
+}
+
 .error-message {
     color: #D9534F;
     font-size: 12px;
@@ -56,7 +61,7 @@ input[type=number] {
     align-items: center;
     gap: 60px;
     padding: 32px 16px;
-    background-color: #5D866C;
+    background-color: #83c5be;
     border-radius: 0 16px 16px 0;
 }
 
@@ -187,7 +192,7 @@ input[type="number"], input[type="text"], input[type="tel"], input[type="date"],
     width: 100%;
     height: 42px;
     padding: 0 12px;
-    background-color: #ffb778;
+    background-color: #ffddd2;
     border: 1px solid transparent;
     border-radius: 8px;
     color: #3d3935;
@@ -239,7 +244,7 @@ fieldset {
     display: flex;
     justify-content: start;
     align-items: center;
-    background-color: #ffc99a;
+    background-color: #fff1ed;
     font-weight: bold;
 }
 
@@ -248,18 +253,19 @@ fieldset {
     width: 100%;
     min-height: 42px;
     padding: 0 12px;
-    background-color: #5D866C;
+    background-color: #006d77;
     border: none;
     border-radius: 6px;
-    color: #f5f5f0;
+    color: #edf6f9;
     font-family: inherit;
     font-size: 14px;
     cursor: pointer;
-    transition: background-color 0.2s;
+    transition: background-color 0.2s, color 0.2s;
 }
 
 #form-submit:hover {
-    background-color: #80a58f;
+    color: #3d3935;
+    background-color: #83c5be;
 }
 
 /* Result */
@@ -271,12 +277,12 @@ fieldset {
 }
 
 #evaluation-result h2 {
-    color: #3a3a3a;
+    color: #3d3935;
     font-size: 20px;
 }
 
 .placeholder {
-    color: #77716b;
+    color: #5f5f5f;
     font-size: 14px;
 }
 
@@ -312,7 +318,7 @@ fieldset {
     width: 100%;
     height: inherit;
     padding: 16px;
-    background-color: #ffc99a;
+    background-color: #83c5be;
     border-radius: 12px;
     text-align: center;
     transition: background-color 0.3s;
@@ -337,13 +343,13 @@ fieldset {
     margin-top: 8px;
     font-size: 13px;
     text-align: center;
-    color: #77716b;
+    color: #5f5f5f;
 }
 
 .result-value.risk-low { background-color: #bfdcc8; }
 .result-value.risk-mild { background-color: #e3ecb4; }
 .result-value.risk-moderate { background-color: #ffe29a; }
-.result-value.risk-high { background-color: #ffb778; }
+.result-value.risk-high { background-color: #83c5be; }
 .result-value.risk-very-high { background-color: #f2a39d; }
 
 #imc-scale-wrapper {
@@ -376,7 +382,7 @@ fieldset {
     height: 16px;
     margin-top: 6px;
     font-size: 11px;
-    color: #77716b;
+    color: #5f5f5f;
 }
 
 #imc-scale-labels span {
@@ -396,7 +402,7 @@ fieldset {
 
 #recommendations-list p {
     padding: 12px 16px;
-    background-color: #f5f5f0;
+    background-color: #edf6f9;
     border-radius: 8px;
     font-size: 14px;
     color: #3d3935;
@@ -437,7 +443,7 @@ fieldset {
     cursor: pointer;
     border: none;
     border-radius: 16px;
-    background-color: #ffb778;
+    background-color: #83c5be;
     color: #3d3935;
     padding: 0 16px;
     min-width: 64px;
@@ -448,18 +454,18 @@ fieldset {
 }
 
 #gallery-filters > button:hover {
-    background-color: #ffc99a;
+    background-color: #a4d5d0;
 }
 
 #gallery-filters > button.active-btn,
 #doctor-filters > button.active-btn {
-    background-color: #5D866C;
+    background-color: #006d77;
     color: #fff;
 }
 
 #gallery-filters > button.active-btn:hover,
 #doctor-filters > button.active-btn:hover {
-    background-color: #5D866C;
+    background-color: #006d77;
 }
 
 /* Modal */
@@ -481,7 +487,7 @@ fieldset {
     max-width: 650px;
     max-height: 90vh;
     overflow-y: auto;
-    background-color: #f5f5f0;
+    background-color: #edf6f9;
     border-radius: 18px;
     padding: 16px;
     gap: 16px;
@@ -511,15 +517,15 @@ fieldset {
     height: 40px;
     border: none;
     border-radius: 50%;
-    background-color: #ffb778;
-    color: #3a3a3a;
+    background-color: #83c5be;
+    color: #3d3935;
     font-size: 26px;
     cursor: pointer;
     transition: background-color 0.2s, transform 0.2s;
 }
 
 #modal-close:hover {
-    background-color: #ffc99a;
+    background-color: #83c5be;
     transform: scale(1.08);
 }
 
@@ -527,29 +533,29 @@ fieldset {
     display: flex;
     flex-direction: column;
     gap: 8px;
-    color: #ffb778;
+    color: #83c5be;
 }
 
 #modal-title {
-    color: #3a3a3a;
+    color: #3d3935;
     font-family: 'Syne', sans-serif;
     font-size: 22px;
 }
 
 #modal-description {
-    color: #3a3a3a;
+    color: #3d3935;
     font-size: 14px;
     line-height: 1.6;
 }
 
 #modal-position {
-    background-color: #ffb778;
+    background-color: #83c5be;
     padding: 4px 8px;
     border-radius: 16px;
     position: absolute;
     bottom: 12px;
     right: 12px;
-    color: #3a3a3a;
+    color: #3d3935;
 }
 
 #modal-moving {
@@ -562,14 +568,14 @@ fieldset {
     border-radius: 16px;
     border: none;
     cursor: pointer;
-    background-color: #ffb778;
+    background-color: #83c5be;
     width: 100%;
     height: 40px;
     transition: background-color 0.2s, transform 0.2s;
 }
 
 #modal-prev:hover, #modal-next:hover {
-    background-color: #ffc99a;
+    background-color: #83c5be;
     transform: scale(1.04);
 }
 
@@ -612,6 +618,39 @@ fieldset {
     display: none;
 }
 
+#suggestion-buttons {
+    display: flex;
+    gap: 8px;
+}
+
+#suggestion-buttons > button {
+    height: 32px;
+    padding: 0 16px;
+    border: none;
+    border-radius: 16px;
+    color: #fff;
+    font-family: 'Outfit', sans-serif;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+#suggestion-accept {
+    background-color: #006d77;
+}
+
+#suggestion-accept:hover {
+    background-color: #83c5be;
+}
+
+#suggestion-decline {
+    background-color: #e5736b;
+}
+
+#suggestion-decline:hover {
+    background-color: #ef938c;
+}
+
 #doctor-filters {
     display: flex;
     gap: 8px;
@@ -621,7 +660,7 @@ fieldset {
     cursor: pointer;
     border: none;
     border-radius: 16px;
-    background-color: #ffb778;
+    background-color: #83c5be;
     color: #3d3935;
     padding: 0 16px;
     min-width: 64px;
@@ -632,7 +671,7 @@ fieldset {
 }
 
 #doctor-filters > button:hover {
-    background-color: #ffc99a;
+    background-color: #a4d5d0;
 }
 
 #doctors-grid {
@@ -644,7 +683,7 @@ fieldset {
 .doctor-card {
     display: flex;
     height: 128px;
-    background-color: #f5f5f0;
+    background-color: #edf6f9;
     border-radius: 12px;
     overflow: hidden;
     gap: 8px;
@@ -663,8 +702,9 @@ fieldset {
 #doctor-speciality {
     border-radius: 12px 0 12px 0;
     padding: 4px;
-    color: #fff;
-    background-color: #5D866C;
+    color: #3d3935;
+    font-weight: bold;
+    background-color: #83c5be;
 }
 
 #doctor-card-img {
@@ -678,14 +718,14 @@ fieldset {
 
 #tel-default-value {
     font-size: 14px;
-    color: #3a3a3a;
+    color: #3d3935;
     padding: 0 8px;
 }
 
 #appointment-form-tel {
     display: flex;
     align-items: center;
-    background-color: #f5f5f0;
+    background-color: #edf6f9;
     border-radius: 12px;
 }
 
@@ -693,18 +733,19 @@ fieldset {
     width: 100%;
     min-height: 42px;
     padding: 0 12px;
-    background-color: #5D866C;
+    background-color: #006d77;
     border: none;
     border-radius: 6px;
-    color: #f5f5f0;
+    color: #edf6f9;
     font-family: inherit;
     font-size: 14px;
     cursor: pointer;
-    transition: background-color 0.2s;
+    transition: background-color 0.2s, color 0.2s;
 }
 
 #appointment-submit:hover {
-    background-color: #80a58f;
+    color: #3d3935;
+    background-color: #83c5be;
 }
 
 /* Upcoming appointment */
@@ -717,7 +758,7 @@ fieldset {
     align-self: flex-start;
     padding: 4px 12px;
     border-radius: 16px;
-    background-color: #5D866C;
+    background-color: #006d77;
     color: #fff;
     font-size: 13px;
 }
@@ -728,14 +769,14 @@ fieldset {
     align-items: center;
     gap: 16px;
     padding: 12px 16px;
-    background-color: #ffc99a;
+    background-color: #83c5be;
     border-radius: 8px;
     font-size: 14px;
     color: #3d3935;
 }
 
 .upcoming-label {
-    color: #77716b;
+    color: #5f5f5f;
 }
 
 .upcoming-row span:last-child {
@@ -745,7 +786,7 @@ fieldset {
 
 #upcoming-created {
     font-size: 12px;
-    color: #77716b;
+    color: #5f5f5f;
 }
 
 #appointments-list {
@@ -762,7 +803,7 @@ fieldset {
     align-items: center;
     gap: 8px;
     padding: 12px 16px;
-    background-color: #f5f5f0;
+    background-color: #edf6f9;
     border-radius: 12px;
 }
 
@@ -778,7 +819,7 @@ fieldset {
     height: 32px;
     padding: 0 16px;
     border-radius: 16px;
-    background-color: #5D866C;
+    background-color: #006d77;
     color: #fff;
     font-size: 12px;
 }
@@ -790,7 +831,7 @@ fieldset {
 
 .appointment-info p {
     font-size: 13px;
-    color: #77716b;
+    color: #5f5f5f;
 }
 
 .cancel-btn {
@@ -851,7 +892,7 @@ fieldset {
     width: 100%;
     height: 42px;
     padding: 0 12px;
-    background-color: #ffb778;
+    background-color: #ffddd2;
     border: 1px solid transparent;
     border-radius: 8px;
     color: #3d3935;
@@ -871,7 +912,7 @@ fieldset {
 #reminders-formular input[type="checkbox"] {
     width: 16px;
     height: 16px;
-    accent-color: #5D866C;
+    accent-color: #83c5be;
     cursor: pointer;
 }
 
@@ -879,18 +920,19 @@ fieldset {
     width: 100%;
     min-height: 42px;
     padding: 0 12px;
-    background-color: #5D866C;
+    background-color: #006d77;
     border: none;
     border-radius: 6px;
-    color: #f5f5f0;
+    color: #edf6f9;
     font-family: inherit;
     font-size: 14px;
     cursor: pointer;
-    transition: background-color 0.2s;
+    transition: background-color 0.2s, color 0.2s;
 }
 
 #reminder-submit:hover {
-    background-color: #80a58f;
+    color: #3d3935;
+    background-color: #83c5be;
 }
 
 /* Butonul "Activeaza sunetul" */
@@ -899,20 +941,21 @@ fieldset {
     padding: 0 16px;
     border: none;
     border-radius: 16px;
-    background-color: #ffb778;
-    color: #3d3935;
+    background-color: #006d77;
+    color: #fff;
     font-family: 'Outfit', sans-serif;
     font-size: 14px;
     cursor: pointer;
-    transition: background-color 0.2s;
+    transition: background-color 0.2s, color 0.2s;
 }
 
 #enable-sound-btn:hover {
-    background-color: #ffc99a;
+    background-color: #83c5be;
+    color: #3d3935;
 }
 
 #enable-sound-btn.sound-on {
-    background-color: #5D866C;
+    background-color: #83c5be;
     color: #fff;
     cursor: default;
 }
@@ -932,8 +975,7 @@ fieldset {
     align-items: center;
     gap: 16px;
     padding: 12px 16px;
-    background-color: #f5f5f0;
-    border-left: 4px solid #5D866C;
+    background-color: #edf6f9;
     border-radius: 12px;
 }
 
@@ -945,12 +987,23 @@ fieldset {
     min-width: 0;
 }
 
+.reminder-head {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
 .reminder-type {
-    padding: 2px 10px;
-    border-radius: 12px;
-    background-color: #5D866C;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 32px;
+    padding: 0 16px;
+    border-radius: 16px;
+    background-color: #006d77;
+    font-family: 'Outfit', sans-serif;
     color: #fff;
-    font-size: 12px;
+    font-size: 14px;
 }
 
 .reminder-info h3 {
@@ -960,7 +1013,7 @@ fieldset {
 
 .reminder-info p {
     font-size: 13px;
-    color: #77716b;
+    color: #5f5f5f;
 }
 
 .reminder-left {
@@ -969,7 +1022,6 @@ fieldset {
 }
 
 .delete-btn {
-    flex-shrink: 0;
     height: 32px;
     padding: 0 16px;
     border: none;
@@ -988,7 +1040,6 @@ fieldset {
 
 /* Stari ale mementoului */
 .reminder-item.missed {
-    border-left-color: #e5736b;
     background-color: #fbeceb;
 }
 
@@ -997,13 +1048,7 @@ fieldset {
 }
 
 .reminder-item.done {
-    border-left-color: #bfdcc8;
     opacity: 0.6;
-}
-
-/* Fereastra de alerta */
-#reminder-modal {
-    display: none;
 }
 
 /* Modalul pentru alerta */
@@ -1026,7 +1071,7 @@ fieldset {
     width: 100%;
     max-width: 420px;
     padding: 24px;
-    background-color: #f5f5f0;
+    background-color: #edf6f9;
     border-radius: 18px;
     text-align: center;
 }
@@ -1034,7 +1079,7 @@ fieldset {
 #reminder-modal-type {
     padding: 4px 12px;
     border-radius: 16px;
-    background-color: #5D866C;
+    background-color: #006d77;
     color: #fff;
     font-size: 13px;
 }
@@ -1042,7 +1087,7 @@ fieldset {
 #reminder-modal-title {
     font-family: 'Syne', sans-serif;
     font-size: 22px;
-    color: #3a3a3a;
+    color: #3d3935;
 }
 
 #reminder-modal-buttons {
@@ -1063,37 +1108,74 @@ fieldset {
     font-family: 'Outfit', sans-serif;
     font-size: 14px;
     cursor: pointer;
-    transition: background-color 0.2s;
+    transition: background-color 0.2s, color 0.2s;
 }
 
 #reminder-done {
-    background-color: #5D866C;
+    background-color: #006d77;
     color: #fff;
 }
 
 #reminder-done:hover {
-    background-color: #80a58f;
+    color: #3d3935;
+    background-color: #83c5be;
 }
 
 #reminder-snooze {
-    background-color: #ffb778;
+    background-color: #83c5be;
     color: #3d3935;
 }
 
 #reminder-snooze:hover {
-    background-color: #ffc99a;
+    background-color: #83c5be;
 }
 
 #reminder-close {
-    background-color: #e6dfd6;
-    color: #3d3935;
+    background-color: #D9534F;
+    color: #fff;
 }
 
 #reminder-close:hover {
-    background-color: #d6cec4;
+    background-color: #e5736b;
 }
 
 input.input-error,
 select.input-error {
     border-color: #D9534F;
+}
+
+/* Tableta (768px - 992px) si mai jos */
+@media (max-width: 992px) {
+    /* formularele si rezultatele se aseaza pe o coloana */
+    #evaluation-layout {
+        grid-template-columns: 1fr;
+    }
+
+    #appointments-layout,
+    #reminders-layout {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    #appointments-left,
+    #appointments-right,
+    #reminders-formular,
+    #reminders-list-block {
+        flex: none;
+        width: 100%;
+    }
+
+    #gallery-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    #gallery-filters,
+    #doctor-filters {
+        flex-wrap: wrap;
+    }
+
+    .doctor-card {
+        height: auto;
+        min-height: 128px;
+    }
 }
