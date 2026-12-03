@@ -955,7 +955,6 @@ fieldset {
 .reminder-info h3 {
     font-size: 15px;
     color: #3d3935;
-    overflow-wrap: anywhere;
 }
 
 .reminder-info p {
@@ -1004,4 +1003,96 @@ fieldset {
 /* Fereastra de alerta */
 #reminder-modal {
     display: none;
+}
+
+/* Modalul pentru alerta */
+#reminder-modal {
+    display: none;
+    justify-content: center;
+    align-items: center;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    padding: 20px;
+    background-color: rgba(56, 46, 42, 0.7);
+}
+
+#reminder-modal-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    max-width: 420px;
+    padding: 24px;
+    background-color: #f5f5f0;
+    border-radius: 18px;
+    text-align: center;
+}
+
+#reminder-modal-type {
+    padding: 4px 12px;
+    border-radius: 16px;
+    background-color: #5D866C;
+    color: #fff;
+    font-size: 13px;
+}
+
+#reminder-modal-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 22px;
+    color: #3a3a3a;
+}
+
+#reminder-modal-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    margin-top: 8px;
+}
+
+#reminder-modal-buttons button {
+    flex: 1;
+    min-width: 110px;
+    height: 40px;
+    border: none;
+    border-radius: 16px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+#reminder-done {
+    background-color: #5D866C;
+    color: #fff;
+}
+
+#reminder-done:hover {
+    background-color: #80a58f;
+}
+
+#reminder-snooze {
+    background-color: #ffb778;
+    color: #3d3935;
+}
+
+#reminder-snooze:hover {
+    background-color: #ffc99a;
+}
+
+#reminder-close {
+    background-color: #e6dfd6;
+    color: #3d3935;
+}
+
+#reminder-close:hover {
+    background-color: #d6cec4;
+}
+
+input.input-error,
+select.input-error {
+    border-color: #D9534F;
 }
