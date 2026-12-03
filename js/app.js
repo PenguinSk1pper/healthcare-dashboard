@@ -675,6 +675,33 @@ function renderUpcoming(appointment) {
     }
 }
 
+function setDateLimits() {
+    let today = new Date();
+
+    let tomorrow = new Date(
+        today.getFullYear(),
+        today.getMonth(),
+        today.getDate() + 1
+    );
+
+    let maxDate = new Date(
+        today.getFullYear(),
+        today.getMonth(),
+        today.getDate() + 30
+    );
+
+    function formatDate(date) {
+        let year = date.getFullYear();
+        let month = String(date.getMonth() + 1).padStart(2, "0");
+        let day = String(date.getDate()).padStart(2, "0");
+
+        return `${year}-${month}-${day}`;
+    }
+
+    appointmentDateInput.min = formatDate(tomorrow);
+    appointmentDateInput.max = formatDate(maxDate);
+}
+
 const appointmentDoctorSelect = document.querySelector("#appointment-doctor");
 const appointmentDateInput = document.querySelector("#appointment-date");
 const appointmentTimeSelect = document.querySelector("#appointment-time");
@@ -694,12 +721,28 @@ function fillTimeSelect() {
     });
 }
 
+appointmentDateInput.addEventListener("change", () => {
+    let doctor = doctors.find(
+        d => d.name === appointmentDoctorSelect.value
+    );
+
+    let selectedDate = new Date(appointmentDateInput.value + "T00:00:00");
+
+    if (!doctor.workingDays.includes(selectedDate.getDay())) {
+        alert("Medicul nu lucrează în această zi!");
+
+        appointmentDateInput.value = "";
+    }
+
+    fillTimeSelect();
+});
+
 appointmentDoctorSelect.addEventListener("change", () => {
-    if (appointmentDoctorSelect.value === "")
-        appointmentDateInput.disabled = true;
-    else
-        appointmentDateInput.disabled = false;
+    appointmentDateInput.disabled = appointmentDoctorSelect.value === "";
+
     appointmentDateInput.value = "";
+
+    setDateLimits();
     fillTimeSelect();
 });
 appointmentDateInput.addEventListener("change", fillTimeSelect);
