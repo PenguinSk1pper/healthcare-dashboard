@@ -408,8 +408,91 @@
         </section>
 
         <section id="reminders">
-            <h1>Reminder</h1>
+            <div class="section-title">
+                <h1>Reminder</h1>
+                <button type="button" id="enable-sound-btn">Activează sunetul</button>
+            </div>
 
+            <div id="reminders-layout">
+                <form id="reminders-formular">
+                    <h2>Memento nou</h2>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="reminder-type" class="field-title">Tipul</label>
+                            <select id="reminder-type" name="reminder-type" required>
+                                <option value="">Alege tipul</option>
+                                <option value="Măsurarea glicemiei">Măsurarea glicemiei</option>
+                                <option value="Medicament">Medicament</option>
+                                <option value="Activitate fizică">Activitate fizică</option>
+                                <option value="Consultație">Consultație</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="reminder-title" class="field-title">Titlu</label>
+                            <input type="text" id="reminder-title" name="reminder-title" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="reminder-datetime" class="field-title">Data și ora</label>
+                            <input type="datetime-local" id="reminder-datetime" name="reminder-datetime" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="reminder-repeat" class="field-title">Repetare</label>
+                            <select id="reminder-repeat" name="reminder-repeat" required>
+                                <option value="">Alege repetarea</option>
+                                <option value="once">O singură dată</option>
+                                <option value="daily">Zilnic</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group" id="reminder-notify-group">
+                            <span class="field-title">Tipul notificării</span>
+
+                            <div class="radio-row">
+                                <label class="radio-option">
+                                    <input type="checkbox" id="notify-visual" name="notify-visual" value="visual">
+                                    Vizuală
+                                </label>
+
+                                <label class="radio-option">
+                                    <input type="checkbox" id="notify-sound" name="notify-sound" value="sound">
+                                    Sonoră
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" id="reminder-submit">Creează memento</button>
+                </form>
+
+                <div id="reminders-list-block">
+                    <h2>Mementourile mele</h2>
+                    <p class="placeholder" id="reminders-list-placeholder">Nu există mementouri.</p>
+                    <div id="reminders-list"></div>
+                </div>
+            </div>
+
+            <div id="reminder-modal">
+                <div id="reminder-modal-content">
+                    <p id="reminder-modal-type"></p>
+                    <h2 id="reminder-modal-title"></h2>
+
+                    <div id="reminder-modal-buttons">
+                        <button type="button" id="reminder-done">Efectuat</button>
+                        <button type="button" id="reminder-snooze">Amână 10 min</button>
+                        <button type="button" id="reminder-close">Închide</button>
+                    </div>
+                </div>
+            </div>
+
+            <audio id="reminder-audio" src="sounds/alert.mp3" preload="auto"></audio>
         </section>
     </main>
 
