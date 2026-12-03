@@ -1179,3 +1179,94 @@ select.input-error {
         min-height: 128px;
     }
 }
+
+/* Mobil (sub 768px) */
+@media (max-width: 767px) {
+    /* meniul lateral devine meniu de sus */
+    #sidebar {
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 64px;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        padding: 8px 16px;
+        border-radius: 0 0 16px 16px;
+        z-index: 900; /* sub ferestrele modale (1000) */
+    }
+
+    #logo {
+        height: 40px;
+    }
+
+    #navigation {
+        flex-direction: row;
+        align-items: center;
+        gap: 8px;
+    }
+
+    #navigation img {
+        width: 40px;
+        height: 40px;
+        padding: 8px;
+    }
+
+    main {
+        margin-left: 0;
+        margin-top: 64px;
+        padding: 16px;
+    }
+
+    .section-title {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    /* formulare si carduri pe o coloana */
+    .form-row,
+    .result-row {
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    #doctors-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* galeria: de la 4 la 2 coloane */
+    #gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .gallery-img {
+        height: 180px;
+    }
+
+    #modal-img-container {
+        height: 280px;
+    }
+
+    /* liste */
+    .appointment-item {
+        flex-wrap: wrap;
+    }
+
+    .reminder-item {
+        flex-wrap: wrap;
+    }
+
+    .reminder-head {
+        flex-wrap: wrap;
+    }
+
+    .upcoming-row {
+        flex-wrap: wrap;
+    }
+
+    #reminder-modal-buttons button {
+        min-width: 100%;
+    }
+}
