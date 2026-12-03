@@ -809,3 +809,199 @@ fieldset {
 .cancel-btn:hover {
     background-color: #ef938c;
 }
+
+/* Reminder section */
+/* Reminder */
+#reminders-layout {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+}
+
+#reminders-formular {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-width: 0;
+    padding: 16px;
+    background-color: #fff;
+    border-radius: 12px;
+}
+
+#reminders-list-block {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-width: 0;
+    padding: 16px;
+    background-color: #fff;
+    border-radius: 12px;
+}
+
+#reminders-formular h2,
+#reminders-list-block h2 {
+    font-size: 20px;
+    color: #3d3935;
+}
+
+#reminders-formular input[type="datetime-local"] {
+    width: 100%;
+    height: 42px;
+    padding: 0 12px;
+    background-color: #ffb778;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    color: #3d3935;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s, background-color 0.2s;
+}
+
+#reminders-formular input:focus,
+#reminders-formular select:focus {
+    border-color: #a47755;
+    background-color: #f2e9dd;
+}
+
+/* Casetele de bifare nu trebuie sa primeasca stilul campurilor */
+#reminders-formular input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    accent-color: #5D866C;
+    cursor: pointer;
+}
+
+#reminder-submit {
+    width: 100%;
+    min-height: 42px;
+    padding: 0 12px;
+    background-color: #5D866C;
+    border: none;
+    border-radius: 6px;
+    color: #f5f5f0;
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+#reminder-submit:hover {
+    background-color: #80a58f;
+}
+
+/* Butonul "Activeaza sunetul" */
+#enable-sound-btn {
+    height: 32px;
+    padding: 0 16px;
+    border: none;
+    border-radius: 16px;
+    background-color: #ffb778;
+    color: #3d3935;
+    font-family: 'Outfit', sans-serif;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+#enable-sound-btn:hover {
+    background-color: #ffc99a;
+}
+
+#enable-sound-btn.sound-on {
+    background-color: #5D866C;
+    color: #fff;
+    cursor: default;
+}
+
+/* Lista mementourilor */
+#reminders-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-height: 480px;
+    overflow-y: auto;
+}
+
+.reminder-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 16px;
+    background-color: #f5f5f0;
+    border-left: 4px solid #5D866C;
+    border-radius: 12px;
+}
+
+.reminder-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    min-width: 0;
+}
+
+.reminder-type {
+    padding: 2px 10px;
+    border-radius: 12px;
+    background-color: #5D866C;
+    color: #fff;
+    font-size: 12px;
+}
+
+.reminder-info h3 {
+    font-size: 15px;
+    color: #3d3935;
+    overflow-wrap: anywhere;
+}
+
+.reminder-info p {
+    font-size: 13px;
+    color: #77716b;
+}
+
+.reminder-left {
+    font-weight: 600;
+    color: #3d3935;
+}
+
+.delete-btn {
+    flex-shrink: 0;
+    height: 32px;
+    padding: 0 16px;
+    border: none;
+    border-radius: 16px;
+    background-color: #e5736b;
+    color: #fff;
+    font-family: 'Outfit', sans-serif;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.delete-btn:hover {
+    background-color: #ef938c;
+}
+
+/* Stari ale mementoului */
+.reminder-item.missed {
+    border-left-color: #e5736b;
+    background-color: #fbeceb;
+}
+
+.reminder-item.missed .reminder-type {
+    background-color: #e5736b;
+}
+
+.reminder-item.done {
+    border-left-color: #bfdcc8;
+    opacity: 0.6;
+}
+
+/* Fereastra de alerta */
+#reminder-modal {
+    display: none;
+}
